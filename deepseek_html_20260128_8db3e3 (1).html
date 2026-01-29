@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquimistas del Sabor - Restaurante Temático de Borojó</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #F4A460;
+            --light-color: #FFF8DC;
+            --dark-color: #3D2B1F;
+            --text-color: #333;
+            --text-light: #777;
+            --white: #fff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f5f0;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-top: 2.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.2);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--white);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(244, 164, 96, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(61, 43, 31, 0.8), rgba(61, 43, 31, 0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero h1:after {
+            background-color: var(--accent-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--light-color);
+        }
+        
+        .hero .tagline {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-top: 1rem;
+        }
+        
+        section {
+            padding: 4rem 0;
+            background-color: var(--white);
+        }
+        
+        section:nth-child(even) {
+            background-color: #f9f5f0;
+        }
+        
+        .section-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+        
+        .restaurant-history, .name-history {
+            margin-bottom: 2.5rem;
+        }
+        
+        .restaurant-history p, .name-history p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .objective-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .objective-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .objective-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .objective-card h4 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .nutrition-table th, .nutrition-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .nutrition-table th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .nutrition-table tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        .nutrition-table tr:hover {
+            background-color: #f0e6d6;
+        }
+        
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .recipe-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .recipe-header {
+            padding: 1.5rem;
+            background-color: var(--dark-color);
+            color: var(--white);
+        }
+        
+        .recipe-header h3 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .recipe-type {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .recipe-image {
+            height: 200px;
+            width: 100%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 3rem;
+        }
+        
+        .recipe-content {
+            padding: 1.5rem;
+        }
+        
+        .recipe-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .recipe-ingredients h4, .recipe-preparation h4 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .recipe-ingredients h4 i, .recipe-preparation h4 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .recipe-ingredients ul, .recipe-preparation ol {
+            padding-left: 1.5rem;
+        }
+        
+        .recipe-ingredients li, .recipe-preparation li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .protocols, .storage, .costs, .mermas {
+            margin-bottom: 2.5rem;
+        }
+        
+        .protocols ul, .storage ul, .costs ul, .mermas ul {
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .protocols li, .storage li, .costs li, .mermas li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+        
+        .organigrama {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+        
+        .org-item {
+            background-color: var(--light-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .org-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .legal-docs ul {
+            column-count: 2;
+            column-gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .legal-docs li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            break-inside: avoid;
+        }
+        
+        .legal-docs li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo span {
+            color: var(--white);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .edit-mode-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .edit-mode-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .edit-mode-active {
+            background-color: var(--secondary-color);
+        }
+        
+        .editable {
+            outline: 2px dashed rgba(139, 69, 19, 0.3) !important;
+            padding: 2px;
+            min-height: 20px;
+        }
+        
+        .editable:focus {
+            outline: 2px solid var(--primary-color) !important;
+            background-color: rgba(244, 164, 96, 0.1);
+        }
+        
+        .edit-notice {
+            position: fixed;
+            top: 80px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            display: none;
+            font-weight: 600;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {transform: translateX(100%); opacity: 0;}
+            to {transform: translateX(0); opacity: 1;}
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .objectives, .benefits {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .legal-docs ul {
+                column-count: 1;
+            }
+            
+            .org-level {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .org-item {
+                margin-bottom: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón para activar/desactivar modo edición -->
+    <button id="editModeBtn" class="edit-mode-btn" title="Activar/Desactivar modo edición">
+        <i class="fas fa-edit"></i>
+    </button>
+    
+    <!-- Notificación de modo edición -->
+    <div id="editNotice" class="edit-notice">
+        <i class="fas fa-edit"></i> Modo edición activado
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">ALQUIMISTAS <span>DEL SABOR</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#objetivos">Objetivos</a></li>
+                    <li><a href="#borojó">Borojó</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#operacion">Operación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Alquimistas del Sabor</h1>
+            <p>Transformando ingredientes ancestrales en experiencias gastronómicas contemporáneas</p>
+            <p class="tagline">Donde la tradición del Pacífico colombiano se encuentra con la innovación culinaria</p>
+        </div>
+    </section>
+    
+    <!-- Sección Principal -->
+    <div class="main-content">
+        
+        <!-- Introducción -->
+        <section id="introduccion">
+            <div class="container section-content">
+                <h2>Introducción</h2>
+                <div class="intro-text editable">
+                    <p>Con el propósito de resaltar la riqueza gastronómica, cultural y productiva del Pacífico colombiano, se presenta el siguiente proyecto culinario enfocado en el borojó, una fruta ancestral reconocida por su alto valor nutricional, energético y funcional.</p>
+                    <p>Este proyecto académico se fundamenta en el alistamiento adecuado de la materia prima, el cumplimiento de las Buenas Prácticas de Manufactura (BPM) y la correcta aplicación de técnicas culinarias que permiten conservar las propiedades del borojó durante su transformación.</p>
+                    <p>A través de este documento se busca demostrar la viabilidad real de un restaurante temático, abordando aspectos como el manejo higiénico de los alimentos, la estandarización de procesos, el control de costos y la normatividad sanitaria vigente en Colombia.</p>
+                    <p>La propuesta no solo pretende cumplir con los requisitos académicos del programa Técnico en Cocina, sino también fomentar el reconocimiento del borojó como un ingrediente versátil dentro de la gastronomía contemporánea, promoviendo su uso responsable y sostenible.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Historia del Restaurante -->
+        <section id="historia">
+            <div class="container section-content">
+                <h2>Historia del Restaurante</h2>
+                <div class="restaurant-history editable">
+                    <h3>Alquimistas del Sabor</h3>
+                    <p>Alquimistas del Sabor nace como una propuesta gastronómica académica inspirada en la transformación de ingredientes ancestrales en preparaciones contemporáneas, tomando como eje principal el borojó, fruto emblemático del Pacífico colombiano.</p>
+                    <p>La idea del restaurante surge del interés del grupo por explorar la cocina como un proceso de experimentación y aprendizaje, donde la técnica culinaria permite resaltar sabores, texturas y propiedades nutricionales de la materia prima, sin perder el respeto por su origen cultural.</p>
+                    <p>Alquimistas del Sabor se proyecta como un restaurante temático que fusiona cocina tradicional colombiana con técnicas modernas, ofreciendo preparaciones innovadoras y realistas, enfocadas en el correcto manejo de los alimentos, la estandarización de procesos y el cumplimiento de la normatividad sanitaria vigente.</p>
+                </div>
+                
+                <div class="name-history editable">
+                    <h3>Historia del Nombre</h3>
+                    <p>El nombre <strong>Alquimistas del Sabor</strong> hace referencia al concepto de la alquimia como un proceso de transformación. Así como los alquimistas buscaban convertir elementos simples en algo valioso, el restaurante propone transformar ingredientes tradicionales y ancestrales en experiencias gastronómicas innovadoras mediante el conocimiento, la técnica y la creatividad.</p>
+                    <p>Este nombre representa la esencia del proyecto: experimentar con sabores, rescatar productos autóctonos como el borojó y reinterpretarlos dentro de la gastronomía contemporánea, manteniendo siempre el respeto por la materia prima y su contexto cultural.</p>
+                    <p>Alquimistas del Sabor simboliza la unión entre tradición y modernidad, destacando el papel del cocinero como un creador que combina ciencia, arte y cultura en cada preparación.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Objetivos -->
+        <section id="objetivos">
+            <div class="container section-content">
+                <h2>Objetivos</h2>
+                <div class="objectives">
+                    <div class="objective-card editable">
+                        <h4><i class="fas fa-bullseye"></i> Objetivo General</h4>
+                        <p>Incorporar el borojó como ingrediente principal en un menú gastronómico innovador, resaltando su valor nutricional, cultural y culinario mediante técnicas adecuadas de manipulación y preparación.</p>
+                    </div>
+                    <div class="objective-card editable">
+                        <h4><i class="fas fa-clipboard-list"></i> Objetivo Específico 1</h4>
+                        <p>Diseñar un menú balanceado basado en el borojó.</p>
+                    </div>
+                    <div class="objective-card editable">
+                        <h4><i class="fas fa-hand-sparkles"></i> Objetivo Específico 2</h4>
+                        <p>Aplicar normas de higiene y saneamiento en el manejo de la materia prima.</p>
+                    </div>
+                    <div class="objective-card editable">
+                        <h4><i class="fas fa-balance-scale"></i> Objetivo Específico 3</h4>
+                        <p>Estandarizar recetas para garantizar calidad y control de costos.</p>
+                    </div>
+                    <div class="objective-card editable">
+                        <h4><i class="fas fa-seedling"></i> Objetivo Específico 4</h4>
+                        <p>Promover el uso responsable de productos ancestrales colombianos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Borojó: Beneficios y Nutrición -->
+        <section id="borojó">
+            <div class="container section-content">
+                <h2>El Borojó: Fruta Ancestral del Pacífico</h2>
+                
+                <div class="benefits editable">
+                    <div class="benefit-item">
+                        <h4>Alto contenido energético natural</h4>
+                        <p>El borojó es conocido por su capacidad para proporcionar energía de manera natural, ideal para personas con alta actividad física.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Rico en hierro, calcio y fósforo</h4>
+                        <p>Contiene minerales esenciales para la salud ósea, la circulación sanguínea y el funcionamiento del sistema nervioso.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Mejora la circulación sanguínea</h4>
+                        <p>Sus propiedades ayudan a mejorar el flujo sanguíneo, contribuyendo a la salud cardiovascular.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Favorece la digestión</h4>
+                        <p>Gracias a su contenido de fibra, el borojó ayuda a regular el sistema digestivo y prevenir el estreñimiento.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Aporta antioxidantes</h4>
+                        <p>Contiene compuestos antioxidantes que ayudan a combatir los radicales libres y el envejecimiento celular.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Afrodisíaco natural</h4>
+                        <p>Tradicionalmente utilizado como estimulante natural, el borojó es reconocido por sus propiedades afrodisíacas.</p>
+                    </div>
+                </div>
+                
+                <h3>Tabla Nutricional del Borojó (por 100g)</h3>
+                <table class="nutrition-table editable">
+                    <thead>
+                        <tr>
+                            <th>Nutriente</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Energía</td>
+                            <td>80 kcal</td>
+                        </tr>
+                        <tr>
+                            <td>Proteínas</td>
+                            <td>1.2 g</td>
+                        </tr>
+                        <tr>
+                            <td>Carbohidratos</td>
+                            <td>18 g</td>
+                        </tr>
+                        <tr>
+                            <td>Fibra</td>
+                            <td>2 g</td>
+                        </tr>
+                        <tr>
+                            <td>Calcio</td>
+                            <td>15 mg</td>
+                        </tr>
+                        <tr>
+                            <td>Hierro</td>
+                            <td>1.5 mg</td>
+                        </tr>
+                        <tr>
+                            <td>Fósforo</td>
+                            <td>25 mg</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Menú y Recetas -->
+        <section id="menu">
+            <div class="container section-content">
+                <h2>Menú Alquimistas del Sabor</h2>
+                <p class="intro-text editable">Nuestro menú está diseñado para resaltar las propiedades únicas del borojó en cada categoría gastronómica, desde entradas refrescantes hasta postres indulgentes.</p>
+                
+                <!-- Entradas -->
+                <div class="menu-category">
+                    <h3><i class="fas fa-utensils"></i> Entradas</h3>
+                    <div class="recipes-grid">
+                        
+                        <!-- Ceviche de Camarones con Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Entrada</span>
+                                <h3>Ceviche de Camarones con Borojó</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-shrimp"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Entrada fría elaborada a base de mariscos y un ingrediente afrodisíaco como lo es el borojó. El ceviche de camarones con borojó es una entrada fresca y nutritiva que combina el sabor suave del camarón cocido con el toque exótico y ligeramente ácido del borojó.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>10 g - Pulpa de borojó</li>
+                                        <li>150 g - Camarones</li>
+                                        <li>5 unidades - Limón</li>
+                                        <li>5 g - Cebolla morada</li>
+                                        <li>2 g - Cilantro</li>
+                                        <li>1 g - Sal</li>
+                                        <li>5 g - Aceite de oliva</li>
+                                        <li>1 unidad - Ají dulce</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Lavar y desinfectar correctamente el cilantro y la cebolla morada.</li>
+                                        <li>Picar finamente la cebolla morada y el cilantro.</li>
+                                        <li>Cocinar los camarones en agua hirviendo con una pizca de sal durante 2-3 minutos, hasta que estén rosados.</li>
+                                        <li>Retirar los camarones, escurrir y dejar enfriar.</li>
+                                        <li>En un recipiente, mezclar la pulpa de borojó con el aceite de oliva y la sal.</li>
+                                        <li>Agregar los camarones fríos, la cebolla morada, el cilantro y el ají dulce finamente picado.</li>
+                                        <li>Mezclar suavemente hasta integrar todos los ingredientes.</li>
+                                        <li>Rectificar sal si es necesario y servir frío.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Croquetas con Centro de Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Entrada</span>
+                                <h3>Croquetas con Centro de Borojó</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-drumstick-bite"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Croquetas artesanales de textura crujiente por fuera y cremosa por dentro, rellenas con un corazón de borojó dulce y aromático. La combinación del queso fundido con el contraste frutal del borojó crea una experiencia tropical, ideal como entrada innovadora.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>250 g - Pulpa de borojó</li>
+                                        <li>30 g - Miel de abeja</li>
+                                        <li>1 unidad - Huevos</li>
+                                        <li>150 g - Queso mozzarella</li>
+                                        <li>60 g - Harina de trigo</li>
+                                        <li>500 ml - Aceite de girasol</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>En una olla a fuego bajo, cocinar la pulpa de borojó con la miel, mezclando constantemente hasta obtener una textura espesa. Retirar y dejar enfriar.</li>
+                                        <li>Para la base de del borojó hacer una coquita hecha de queso rallado, echamos el centro de borojó y cerramos con otra coquita hecha de queso mozzarella rallado.</li>
+                                        <li>Pasar cada croqueta por harina, huevo batido y pan rallado.</li>
+                                        <li>Freír en aceite caliente (170-180 °C) hasta dorar. Escurrir en papel absorbente.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Empanaditas de Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Entrada</span>
+                                <h3>Empanaditas de Borojó y Pollo</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-pie"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Empanaditas artesanales elaboradas con una masa suave y dorada, preparada a partir de una mezcla de harina de trigo, harina de maíz y pulpa de borojó, que aporta un color cálido, aroma frutal y un ligero contraste ácido-dulce.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>200 g - Harina de trigo</li>
+                                        <li>100 g - Harina de maíz</li>
+                                        <li>180 g - Pulpa de Borojó</li>
+                                        <li>60 g - Mantequilla</li>
+                                        <li>1 unidad - Huevo</li>
+                                        <li>40 ml - Agua</li>
+                                        <li>250 g - Pollo</li>
+                                        <li>50 g - Cebolla</li>
+                                        <li>5 g - Ajo</li>
+                                        <li>3 g - Sal</li>
+                                        <li>1 g - Pimienta</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Se prepara la masa mezclando las harinas de trigo y maíz con sal y azúcar.</li>
+                                        <li>Se incorpora la mantequilla, la pulpa de borojó, el huevo y se hidrata con agua hasta obtener una masa suave. Se deja reposar.</li>
+                                        <li>Para el relleno, se sofríe el pollo con cebolla y ajo, se adiciona pulpa de borojó, sal y especias, y se cocina hasta integrar sabores.</li>
+                                        <li>La masa se estira, se rellena, se sellan las empanadas y se fríen hasta dorar.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Platos Fuertes -->
+                <div class="menu-category">
+                    <h3><i class="fas fa-drumstick-bite"></i> Platos Fuertes</h3>
+                    <div class="recipes-grid">
+                        
+                        <!-- Eclipse Falsifico -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Plato Fuerte</span>
+                                <h3>Eclipse Falsifico (Punta de Anca)</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-beef"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Eclipse Falsifico es un plato fuerte de cocina fusión que combina proteína de res (punta de anca) con arroz Sonora aromatizado y una compleja mezcla de sabores tropicales y especiados. Integra borojó, lulo, coco, chontaduro y miel, contrastados con vino tinto, salsa soya y especias.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes Principales</h4>
+                                    <ul>
+                                        <li>180 g - Punta de anca</li>
+                                        <li>80 g - Arroz Sonora</li>
+                                        <li>20 g - Pulpa de borojó</li>
+                                        <li>20 g - Pulpa de lulo</li>
+                                        <li>30 ml - Vino tinto</li>
+                                        <li>10 ml - Salsa soya</li>
+                                        <li>40 g - Chontaduro</li>
+                                        <li>30 g - Coco rallado</li>
+                                        <li>10 g - Miel</li>
+                                        <li>15 g - Panela</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Cocinar el arroz Sonora en agua con una pizca de sal y reservar caliente.</li>
+                                        <li>Sellar la punta de anca en sartén caliente con aceite de girasol hasta el punto deseado. Retirar y reposar.</li>
+                                        <li>En la misma sartén, sofreír el ajo, pimentón rojo y comino.</li>
+                                        <li>Agregar el vino tinto, vinagre blanco, salsa soya y panela; dejar reducir.</li>
+                                        <li>Incorporar pulpa de borojó, pulpa de lulo, miel, canela, clavos de olor y pimienta.</li>
+                                        <li>Añadir coco rallado, chontaduro y maíz desgranado. Cocinar a fuego bajo.</li>
+                                        <li>Agregar la crema de leche y los palmitos de cangrejo, mezclar suavemente.</li>
+                                        <li>Servir el arroz como base, colocar la punta de anca en corte limpio y napar con la salsa.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Eclipse Pacífico -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Plato Fuerte</span>
+                                <h3>Eclipse Pacífico (Lomo de Cerdo)</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-bacon"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Variante del Eclipse Falsifico que utiliza lomo de cerdo como proteína principal, manteniendo la compleja mezcla de sabores tropicales y especiados que caracteriza a esta preparación fusión con borojó.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes Principales</h4>
+                                    <ul>
+                                        <li>180 g - Lomo de cerdo</li>
+                                        <li>80 g - Arroz Sonora</li>
+                                        <li>20 g - Pulpa de borojó</li>
+                                        <li>20 g - Pulpa de lulo</li>
+                                        <li>30 ml - Vino tinto</li>
+                                        <li>10 ml - Salsa soya</li>
+                                        <li>40 g - Chontaduro</li>
+                                        <li>30 g - Coco rallado</li>
+                                        <li>10 g - Miel</li>
+                                        <li>15 g - Panela</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Cocinar el arroz Sonora en agua con una pizca de sal y reservar caliente.</li>
+                                        <li>Sellar el lomo de cerdo en sartén caliente con aceite de girasol hasta el punto deseado. Retirar y reposar.</li>
+                                        <li>En la misma sartén, sofreír el ajo, pimentón rojo y comino.</li>
+                                        <li>Agregar el vino tinto, vinagre blanco, salsa soya y panela; dejar reducir.</li>
+                                        <li>Incorporar pulpa de borojó, pulpa de lulo, miel, canela, clavos de olor y pimienta.</li>
+                                        <li>Añadir coco rallado, chontaduro y maíz desgranado. Cocinar a fuego bajo.</li>
+                                        <li>Agregar la crema de leche y los palmitos de cangrejo, mezclar suavemente.</li>
+                                        <li>Servir el arroz como base, colocar el lomo de cerdo en corte limpio y napar con la salsa.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bebidas -->
+                <div class="menu-category">
+                    <h3><i class="fas fa-glass-whiskey"></i> Bebidas</h3>
+                    <div class="recipes-grid">
+                        
+                        <!-- Elixir de Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Bebida</span>
+                                <h3>Elixir de Borojó</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-wine-glass-alt"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Elixir cremoso de inspiración ancestral elaborado a partir de pulpa de borojó, integrado con cacao oscuro, leche de coco y una infusión delicada de especias aromáticas. Presenta un perfil sensorial profundo, de notas terrosas y ligeramente amargas, equilibradas con dulzor natural de panela.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>250 g - Pulpa de borojó</li>
+                                        <li>250 ml - Leche de coco</li>
+                                        <li>250 g - Miel de panela</li>
+                                        <li>200 g - Cacao puro</li>
+                                        <li>100 g - Canela en rama</li>
+                                        <li>16 g - Clavo de olor</li>
+                                        <li>50 g - Vainilla natural</li>
+                                        <li>800 g - Sal marina</li>
+                                        <li>500 g - Jengibre</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li><strong>Infusión aromática:</strong> Calentar la leche de coco a fuego bajo junto con la canela, el clavo, la vainilla y una pequeña cantidad de jengibre. No dejar hervir. Retirar del fuego y reposar 10 minutos. Colar.</li>
+                                        <li><strong>Base del elixir:</strong> Licuar la pulpa de borojó con la infusión tibia hasta obtener una mezcla homogénea y cremosa.</li>
+                                        <li><strong>Integración del cacao:</strong> Incorporar el cacao previamente disuelto y la panela rallada o miel de panela. Mezclar nuevamente hasta lograr una textura sedosa.</li>
+                                        <li><strong>Ajuste final:</strong> Añadir una pizca de sal marina para realzar sabores. Rectificar dulzor y consistencia.</li>
+                                        <li><strong>Servicio:</strong> Servir tibio o a temperatura ambiente en copa o vaso de cerámica. Decorar con cacao rallado, pedazos de canela o una especia aromática.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Borojó Power Cream -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Bebida</span>
+                                <h3>Borojó Power Cream</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-blender"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>La Borojó Power Cream es una bebida energética de textura cremosa elaborada a base de pulpa de borojó, banano, avena en polvo, azúcar morena, canela y leche. Presenta un sabor balanceado donde predomina el borojó, acompañado por notas suaves de banano y canela.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>2 cucharadas - Pulpa de borojó</li>
+                                        <li>1 unidad - Banano maduro</li>
+                                        <li>2 cucharadas - Avena en polvo</li>
+                                        <li>1-2 cucharadas - Azúcar morena</li>
+                                        <li>1 pizca - Canela molida</li>
+                                        <li>1 taza - Leche</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Colocar en la licuadora la pulpa de borojó y el banano previamente troceado.</li>
+                                        <li>Agregar la avena en polvo, el azúcar morena y la canela molida.</li>
+                                        <li>Incorporar la leche poco a poco.</li>
+                                        <li>Licuar durante 30 a 60 segundos hasta obtener una mezcla homogénea y cremosa.</li>
+                                        <li>Ajustar la consistencia según preferencia.</li>
+                                        <li>Servir inmediatamente.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Postres -->
+                <div class="menu-category">
+                    <h3><i class="fas fa-ice-cream"></i> Postres</h3>
+                    <div class="recipes-grid">
+                        
+                        <!-- Delirio de Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Postre</span>
+                                <h3>Delirio de Borojó</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Torta de borojó con cobertura de crema de borojó. Un postre tradicional con un toque contemporáneo que resalta el sabor único del borojó en una textura suave y cremosa.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>100 g - Harina de borojó</li>
+                                        <li>100 g - Azúcar</li>
+                                        <li>4 unidades - Huevos</li>
+                                        <li>200 g - Crema de Leche</li>
+                                        <li>7 g - Gelatina sin sabor</li>
+                                        <li>60 g - Mantequilla</li>
+                                        <li>7 g - Polvo para hornear</li>
+                                        <li>1 unidad - Borojó</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li>Batir los 4 huevos, adicionar suavemente los 100g de la harina de borojó.</li>
+                                        <li>Adicionar 50g de mantequilla derretida, los 100g de azúcar.</li>
+                                        <li>Poner la mezcla en un bowl y llevarlo al horno por 20 minutos a 180 grados.</li>
+                                        <li>Aparte se pone a calentar el borojó al que previamente le retiramos las pepas, junto con la crema de leche y la gelatina sin sabor, revolver hasta que quede una textura espesa.</li>
+                                        <li>Luego llevar a la nevera por 24 horas y esparcir por encima del pastel.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mousse de Borojó -->
+                        <div class="recipe-card editable">
+                            <div class="recipe-header">
+                                <span class="recipe-type">Postre</span>
+                                <h3>Mousse de Borojó con Centro de Chocolate</h3>
+                            </div>
+                            <div class="recipe-image">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <div class="recipe-content">
+                                <div class="recipe-description">
+                                    <p>Mousse de borojó con centro cremoso de chocolate, acompañada de crocante de coco tostado por encima y finalizada con chips de chocolate, pulpa fresca de borojó y hojas de menta.</p>
+                                </div>
+                                <div class="recipe-ingredients">
+                                    <h4><i class="fas fa-shopping-basket"></i> Ingredientes</h4>
+                                    <ul>
+                                        <li>200 g - Pulpa de borojó</li>
+                                        <li>200 ml - Crema de leche</li>
+                                        <li>120 g - Leche condensada</li>
+                                        <li>7 g - Gelatina sin sabor</li>
+                                        <li>10 g - Zumo de limón</li>
+                                        <li>5 ml - Esencia de vainilla</li>
+                                        <li>80 g - Chocolate</li>
+                                        <li>10 g - Mantequilla</li>
+                                        <li>50 g - Coco</li>
+                                        <li>30 g - Azúcar</li>
+                                        <li>20 g - Chips de chocolate</li>
+                                        <li>2 g - Hojas de menta</li>
+                                    </ul>
+                                </div>
+                                <div class="recipe-preparation">
+                                    <h4><i class="fas fa-mortar-pestle"></i> Preparación</h4>
+                                    <ol>
+                                        <li><strong>Centro de chocolate:</strong> Calienta la crema de leche sin hervir. Agrega el chocolate picado y la mantequilla. Mezcla hasta obtener una crema lisa. Vierte en moldes pequeños y congela 1 hora.</li>
+                                        <li><strong>Crocante de coco:</strong> En una sartén, derrite mantequilla. Añade coco rallado y azúcar. Cocina hasta dorar. Deja enfriar.</li>
+                                        <li><strong>Mousse de borojó:</strong> Hidrata la gelatina. Mezcla pulpa de borojó, leche condensada, vainilla y jugo de limón. Incorpora la gelatina líquida. Bate la crema de leche y mézclala con movimientos envolventes.</li>
+                                        <li><strong>Armado:</strong> Coloca el mousse en copas, inserta el centro de chocolate congelado, decora con crocante de coco, chips de chocolate y hojas de menta.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Operación del Restaurante -->
+        <section id="operacion">
+            <div class="container section-content">
+                <h2>Operación del Restaurante</h2>
+                
+                <div class="protocols editable">
+                    <h3>Protocolos de Limpieza y Desinfección</h3>
+                    <p>El restaurante Alquimistas del Sabor aplica protocolos de limpieza y desinfección basados en la Resolución 2674 de 2013, con el objetivo de garantizar la inocuidad de los alimentos y la seguridad del consumidor.</p>
+                    <p>Las actividades de limpieza se realizan antes, durante y después de cada jornada de trabajo, abarcando áreas de cocina, equipos, utensilios, superficies de contacto, pisos y zonas comunes. Para estos procesos se emplean productos autorizados por el INVIMA y se llevan registros diarios de control.</p>
+                    <p>El personal recibe capacitación constante en higiene, manipulación de alimentos y uso adecuado de elementos de protección personal.</p>
+                </div>
+                
+                <div class="storage editable">
+                    <h3>Procesos de Almacenamiento</h3>
+                    <p>El correcto almacenamiento del borojó es fundamental para conservar sus propiedades organolépticas y nutricionales. La fruta fresca debe almacenarse en refrigeración a una temperatura entre 4 y 6 °C, en recipientes limpios, herméticos y debidamente rotulados con fecha de ingreso.</p>
+                    <p>La pulpa de borojó debe mantenerse congelada a una temperatura inferior a -18 °C, evitando la ruptura de la cadena de frío. Todos los productos almacenados deben aplicarse bajo el sistema PEPS (Primero en Entrar, Primero en Salir), con el fin de garantizar la rotación adecuada de inventarios y prevenir pérdidas.</p>
+                </div>
+                
+                <div class="costs editable">
+                    <h3>Costos de Operación</h3>
+                    <p>Los costos de operación del restaurante Alquimistas del Sabor se estructuran teniendo en cuenta los gastos reales asociados al funcionamiento del establecimiento.</p>
+                    <ul>
+                        <li>Adquisición de materia prima e insumos.</li>
+                        <li>Mano de obra directa e indirecta.</li>
+                        <li>Servicios públicos (agua, energía, gas).</li>
+                        <li>Insumos de limpieza y desinfección.</li>
+                        <li>Mantenimiento de equipos y utensilios.</li>
+                    </ul>
+                    <p>El control de estos costos permite una adecuada planeación financiera y asegura la sostenibilidad del proyecto.</p>
+                </div>
+                
+                <div class="organigrama editable">
+                    <h3>Organigrama</h3>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4>Administrador</h4>
+                            <p>Responsable general del restaurante</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4>Chef Principal</h4>
+                            <p>Supervisión de cocina y creación de menú</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4>Auxiliar de Cocina</h4>
+                            <p>Preparación de ingredientes y apoyo en cocina</p>
+                        </div>
+                        <div class="org-item">
+                            <h4>Meseros</h4>
+                            <p>Atención al cliente y servicio en sala</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4>Personal de Aseo</h4>
+                            <p>Limpieza y mantenimiento de instalaciones</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mermas editable">
+                    <h3>Mermas de Producción</h3>
+                    <p>Se identifican mermas principalmente en:</p>
+                    <ul>
+                        <li>Pulpa de borojó</li>
+                        <li>Cáscaras de frutas</li>
+                        <li>Vegetales frescos</li>
+                    </ul>
+                    <p>Estas son controladas mediante estandarización de recetas, ajustes en porciones y aprovechamiento máximo de los ingredientes.</p>
+                </div>
+                
+                <div class="legal-docs editable">
+                    <h3>Documentos Legales</h3>
+                    <ul>
+                        <li>RUT (Registro Único Tributario)</li>
+                        <li>Registro en Cámara de Comercio</li>
+                        <li>Concepto sanitario</li>
+                        <li>Certificados de manipulación de alimentos</li>
+                        <li>Permisos de funcionamiento</li>
+                        <li>Registro INVIMA para productos</li>
+                        <li>Pólizas de seguro</li>
+                        <li>Contratos laborales</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">ALQUIMISTAS <span>DEL SABOR</span></div>
+            <p>Restaurante temático especializado en borojó y cocina fusión colombiana</p>
+            <p><i class="fas fa-map-marker-alt"></i> Ciudad: Bogotá D.C. | Año: 2026</p>
+            <p><i class="fas fa-graduation-cap"></i> Proyecto académico - Programa: Técnico en Cocina</p>
+            <div class="copyright">
+                <p>© 2026 Alquimistas del Sabor. Todos los derechos reservados.</p>
+                <p>Este es un proyecto académico desarrollado para el programa Técnico en Cocina.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Función para activar/desactivar modo edición
+        document.getElementById('editModeBtn').addEventListener('click', function() {
+            const isEditMode = document.body.classList.toggle('edit-mode');
+            this.classList.toggle('edit-mode-active', isEditMode);
+            
+            // Mostrar notificación
+            const notice = document.getElementById('editNotice');
+            notice.textContent = isEditMode ? 
+                ' Modo edición activado - Haz clic en cualquier texto para editarlo' : 
+                ' Modo edición desactivado';
+            notice.style.display = 'block';
+            
+            // Ocultar notificación después de 3 segundos
+            setTimeout(() => {
+                notice.style.display = 'none';
+            }, 3000);
+            
+            // Activar/desactivar atributo contenteditable en elementos editables
+            const editableElements = document.querySelectorAll('.editable, h1, h2, h3, h4, p, li, td, th');
+            editableElements.forEach(el => {
+                if (isEditMode) {
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('editable');
+                } else {
+                    el.removeAttribute('contenteditable');
+                    el.classList.remove('editable');
+                }
+            });
+        });
+        
+        // Función para suavizar el desplazamiento a las secciones
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Función para guardar cambios automáticamente (simulación)
+        function autoSave() {
+            if (document.body.classList.contains('edit-mode')) {
+                console.log('Cambios guardados automáticamente');
+                // En una implementación real, aquí se enviarían los cambios al servidor
+            }
+        }
+        
+        // Guardar cambios cada 30 segundos si estamos en modo edición
+        setInterval(autoSave, 30000);
+        
+        // Mostrar mensaje de bienvenida
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Página web de Alquimistas del Sabor cargada correctamente');
+            console.log('Haz clic en el botón de edición (abajo a la derecha) para editar el contenido');
+        });
+    </script>
+</body>
+</html>
